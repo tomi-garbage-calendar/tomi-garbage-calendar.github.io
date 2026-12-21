@@ -34,7 +34,7 @@ def page_metadata(path, title, description, page_type, **properties):
 
 
 def district_list(areas):
-    return "<ul>" + "".join(f'<li><a href="{area}.html">{escape(AREAS[area])}の収集日</a></li>'
+    return "<ul>" + "".join(f'<li><a href="{area}.html" data-area="{area}">{escape(AREAS[area])}の収集日</a></li>'
                               for area in areas) + "</ul>"
 
 
@@ -55,7 +55,7 @@ def home_page(areas):
     title = SITE_NAME
     description = "長野県東御市の非公式ごみカレンダー。地区を選んで今日・明日・明後日や年間のごみ収集日、品目、出す場所を確認できます。"
     metadata = page_metadata("", title, description, "WebSite", alternateName="東御市ごみカレンダー")
-    links = ('<details class="district-directory"><summary>地区別の年間収集予定</summary>'
+    links = ('<details class="district-directory"><summary data-text="directory">地区別の年間収集予定</summary>'
              f'{district_list(areas)}</details>')
     template = (SITE / "index.html").read_text(encoding="utf-8")
     return template.replace("<!-- page-metadata -->", metadata).replace("<!-- static-links -->", links)
@@ -133,36 +133,39 @@ def collection_item(item, item_id, location_type, item_icons):
 
 def district_page(area, years, schedule, item_icons):
     title = AREAS[area]
-    navigation = "".join(f'<li><a href="#fy-{year}">{year}年度</a></li>' for year in years)
-    parts = ['<header><nav aria-label="カレンダー">'
-             '<a href="./"><前のページに戻る</a></nav>'
-             f'<h1>{escape(title)}のごみ収集日</h1></header>',
-             f'<nav class="annual-links" aria-label="年間予定">'
-             f'<a href="{area}.ics">全年度のカレンダー（ICS）</a><ul>{navigation}</ul></nav>']
+    navigation = "".join(f'<li><a href="#fy-{year}" data-fiscal-year="{year}">{year}年度</a></li>'
+                         for year in years)
+    parts = ['<header><nav aria-label="カレンダー" data-aria="calendar">'
+             '<a href="./" data-text="back">&lt;前のページに戻る</a></nav>'
+             f'<h1 data-area="{area}">{escape(title)}のごみ収集日</h1></header>',
+             f'<nav class="annual-links" aria-label="年間予定" data-aria="fullCalendar">'
+             f'<a href="{area}.ics" data-text="allYears">全年度のカレンダー（ICS）</a><ul>{navigation}</ul></nav>']
     for year in years:
-        parts.append(f'<section id="fy-{year}"><h2>{year}年度</h2>'
-                     f'<p><a href="data/{year}.json">公開用JSON</a></p>')
+        parts.append(f'<section id="fy-{year}"><h2 data-fiscal-year="{year}">{year}年度</h2>'
+                     f'<p><a href="data/{year}.json" data-text="data">公開用JSON</a></p>')
         grouped = defaultdict(lambda: defaultdict(list))
         for day, item, item_id, location_type in sorted(schedule[year]):
             grouped[day[:7]][day].append((item, item_id, location_type))
         months = [date(year + (month < 4), month, 1) for month in (*range(4, 13), 1, 2, 3)]
         month_links = "".join(f'<li><a href="#month-{month:%Y-%m}" '
+                              f'data-month="{month:%Y-%m}" '
                               f'aria-label="{month.year}年{month.month}月">{month.month}</a></li>'
                               for month in months)
-        parts.append(f'<div class="annual-calendar"><nav class="month-index" aria-label="{year}年度の月">'
+        parts.append(f'<div class="annual-calendar"><nav class="month-index" aria-label="{year}年度の月" data-aria="months">'
                      f'<ol>{month_links}</ol></nav><div class="annual-months">')
         for month_date in months:
             month = month_date.strftime("%Y-%m")
             heading = f"{month_date.year}年{month_date.month}月"
             parts.append(f'<section class="result annual-month" id="month-{month}" '
                          f'aria-labelledby="heading-{month}">'
-                         f'<h3 id="heading-{month}">{heading}</h3>')
+                         f'<h3 id="heading-{month}" data-month="{month}">{heading}</h3>')
             days = grouped.get(month)
             if not days:
-                parts.append('<p>収集予定はありません。</p></section>')
+                parts.append('<p data-text="noCollection">収集予定はありません。</p></section>')
                 continue
             parts.append(f'<table aria-labelledby="heading-{month}"><thead><tr>'
-                         f'<th scope="col">日付</th><th scope="col">収集品目・受入</th>'
+                         f'<th scope="col" data-text="date">日付</th>'
+                         f'<th scope="col" data-text="collection">収集品目・受入</th>'
                          f'</tr></thead><tbody>')
             for day, items in sorted(days.items()):
                 when = date.fromisoformat(day)
@@ -205,7 +208,7 @@ def build(out):
     (out / "index.html").write_text(home_page(AREAS), encoding="utf-8")
     write_crawl_files(out, ["", *(f"{area}.html" for area in AREAS)])
     write_llms_files(out, years)
-    for filename in ("calendar.css", "calendar.js", "collection-icons.svg",
+    for filename in ("calendar.css", "calendar.js", "i18n.js", "translations.js", "collection-icons.svg",
                      "google2ffc0f67c84a72b7.html",
                      "collection-location.css", "collection-location.js", "og-calendar.png"):
         copyfile(SITE / filename, out / filename)

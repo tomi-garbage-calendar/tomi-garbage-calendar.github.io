@@ -25,6 +25,31 @@
 [hidden] { display: none !important; }
 body { max-width: 38rem; margin: 0 auto; padding: 2rem 1rem 1.5rem; }
 h1 { margin: 0 0 1.8rem; font-size: clamp(1.65rem, 6vw, 2.35rem); line-height: 1.2; }
+main > header { position: relative; padding-inline-end: 3.25rem; min-height: 2.75rem; }
+.language-picker { position: absolute; inset-block-start: 0; inset-inline-end: 0; z-index: 2; }
+.language-picker summary {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker svg { width: 1.5rem; height: 1.5rem; }
+.language-picker-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  margin-top: .35rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: .65rem;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  background: var(--page-background);
+}
 label { display: block; margin-bottom: .4rem; font-weight: 700; }
 select, button { font: inherit; color: inherit; background: var(--page-background); border: 1px solid var(--control-border); border-radius: 0.5rem; }
 :focus-visible { outline: 3px solid var(--text-color); outline-offset: 3px; }
@@ -45,6 +70,7 @@ a { color: inherit; text-underline-offset: .18em; }
 nav a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 footer { margin-top: 2.25rem; border-top: 1px solid var(--section-border); padding-top: .75rem; }
 footer p { margin: 0; }
+footer .translation-notice { margin-top: .5rem; font-size: .9rem; }
 
 .district-directory { margin-top: 1rem; }
 .district-directory summary { cursor: pointer; }

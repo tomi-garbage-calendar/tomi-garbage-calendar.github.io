@@ -23,6 +23,8 @@
 !/site/
 !/site/calendar.css
 !/site/calendar.js
+!/site/i18n.js
+!/site/translations.js
 !/site/collection-icons.json
 !/site/collection-icons.svg
 !/site/collection-location.css

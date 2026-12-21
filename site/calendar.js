@@ -1,28 +1,6 @@
-const messages = {
-  ja: {
-    title: "東御市ごみ出しカレンダー",
-    district: "お住まいの地区",
-    choose: "地区を選択してください",
-    today: "今日",
-    tomorrow: "明日",
-    dayAfter: "明後日",
-    dayPicker: "確認する日",
-    districtLinks: "地区のカレンダー",
-    loading: "読み込み中…",
-    empty: "ごみ出し・資源回収の予定はありません。",
-    unavailable: "この日のカレンダーはまだ公開されていません。",
-    error: "カレンダーを読み込めませんでした。",
-    retry: "もう一度読み込む",
-    fullCalendar: "年間の収集予定",
-    ics: "ICSで購読",
-    unofficial: "このサイトは東御市の非公式サイトです。",
-    official: "東御市公式カレンダー",
-  },
-};
+import { districtName, itemName, locale, locationName, ui } from "./i18n.js";
 
-const locale = Object.hasOwn(messages, document.documentElement.lang)
-  ? document.documentElement.lang : "ja";
-const text = messages[locale];
+const text = ui;
 const district = document.querySelector("#district");
 const buttons = [...document.querySelectorAll("[data-day]")];
 const dateLabel = document.querySelector("#date");
@@ -38,7 +16,7 @@ const tokyoDate = new Intl.DateTimeFormat("en-CA", {
   year: "numeric", month: "2-digit", day: "2-digit",
 });
 const displayDate = new Intl.DateTimeFormat(locale, {
-  timeZone: "UTC", year: "numeric", month: "long", day: "numeric", weekday: "long",
+  calendar: "gregory", timeZone: "UTC", year: "numeric", month: "long", day: "numeric", weekday: "long",
 });
 
 let manifest;
@@ -47,12 +25,6 @@ let renderVersion = 0;
 let displayedToday;
 const calendars = new Map();
 
-if (document.documentElement.lang !== "ja") {
-  for (const element of document.querySelectorAll("[data-text]")) {
-    element.textContent = text[element.dataset.text];
-  }
-  document.title = text.title;
-}
 dayPicker.setAttribute("aria-label", text.dayPicker);
 links.setAttribute("aria-label", text.districtLinks);
 
@@ -130,11 +102,11 @@ async function render() {
         item.append(icon);
       }
       const label = document.createElement("span");
-      label.textContent = event.item;
+      label.textContent = itemName(event.item_id, event.item);
       const details = document.createElement("div");
       details.append(label);
-      const locationName = manifest.locationNames?.[event.location_type];
-      if (locationName) {
+      const place = locationName(event.location_type, manifest.locationNames?.[event.location_type]);
+      if (place) {
         const location = document.createElement("button");
         location.type = "button";
         location.className = "collection-location";
@@ -142,7 +114,7 @@ async function render() {
         location.dataset.item = event.item;
         location.dataset.itemId = event.item_id;
         location.setAttribute("aria-haspopup", "dialog");
-        location.textContent = locationName;
+        location.textContent = place;
         details.append(location);
       }
       item.append(details);
@@ -162,7 +134,7 @@ async function initialize() {
     for (const [id, name] of Object.entries(manifest.districts)) {
       const option = document.createElement("option");
       option.value = id;
-      option.textContent = name;
+      option.textContent = districtName(id, name);
       district.append(option);
     }
     district.disabled = false;
