@@ -53,7 +53,7 @@ jobs:
             core.setOutput('year', year);
             core.setOutput('run_id', runId);
             core.setOutput('sha', sha);
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-python@v5
