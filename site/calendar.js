@@ -140,6 +140,7 @@ async function render() {
         location.className = "collection-location";
         location.dataset.location = event.location_type;
         location.dataset.item = event.item;
+        location.dataset.itemId = event.item_id;
         location.setAttribute("aria-haspopup", "dialog");
         location.textContent = locationName;
         details.append(location);

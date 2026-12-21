@@ -43,7 +43,8 @@ GARBAGE_STATION_ITEMS = {
     "burnable", "food", "packaging", "plastic-products", "soiled-packaging",
     "glass", "brown-glass", "clear-glass", "colored-glass", "can",
 }
-LOCATION_NAMES = {"garbage-station": "ごみステーション", "stockyard": "ストックヤード"}
+LOCATION_NAMES = {"garbage-station": "ごみステーション", "stockyard": "ストックヤード",
+                  "clean-center": "東部クリーンセンター"}
 
 
 def publication_data(data):
@@ -58,6 +59,8 @@ def publication_data(data):
         for item_id, label in SOURCE_ITEMS[source]:
             key = (event["district"], event["date"], item_id, collection)
             location_type = "garbage-station" if item_id in GARBAGE_STATION_ITEMS else "stockyard"
+            if item_id == "clean-center":
+                location_type = "clean-center"
             events[key] = {**event, "item": label, "item_id": item_id,
                            "collection_type": collection, "location_type": location_type}
     return {**data, "schema_version": 2, "events": [events[key] for key in sorted(events)]}

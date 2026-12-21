@@ -126,7 +126,8 @@ def collection_item(item, item_id, location_type, item_icons):
                 f'<use href="collection-icons.svg#{escape(icon_id)}"></use></svg>')
     return (f'<span class="collection-item">{icon}<span><span>{escape(item)}</span>'
             f'<button type="button" class="collection-location" aria-haspopup="dialog" '
-            f'data-location="{escape(location_type)}" data-item="{escape(item)}">'
+            f'data-location="{escape(location_type)}" data-item="{escape(item)}" '
+            f'data-item-id="{escape(item_id)}">'
             f'{LOCATION_NAMES[location_type]}</button></span></span>')
 
 
