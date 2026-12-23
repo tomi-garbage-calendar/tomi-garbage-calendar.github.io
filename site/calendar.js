@@ -59,6 +59,11 @@ function calendarFor(year, area) {
 async function render() {
   const version = ++renderVersion;
   displayedToday = todayInTomi();
+  const holidayNotice = document.querySelector(".holiday-notice");
+  if (holidayNotice) {
+    holidayNotice.hidden = displayedToday < holidayNotice.dataset.showFrom
+      || displayedToday > holidayNotice.dataset.showThrough;
+  }
   const date = new Date(`${displayedToday}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + offset);
   const day = date.toISOString().slice(0, 10);

@@ -88,6 +88,18 @@ if (locale !== "ja") {
 
 if (locale !== "ja") {
   document.title = ui.title;
+  const holidayNotice = document.querySelector(".holiday-notice");
+  if (holidayNotice) {
+    holidayNotice.lang = locale;
+    const noticeDate = new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium", calendar: "gregory", timeZone: "UTC",
+    });
+    for (const span of holidayNotice.querySelectorAll("[data-from]")) {
+      const start = new Date(span.dataset.from);
+      const end = span.dataset.through;
+      span.textContent = end ? noticeDate.formatRange(start, new Date(end)) : noticeDate.format(start);
+    }
+  }
   for (const element of document.querySelectorAll("[data-text]")) {
     if (Object.hasOwn(ui, element.dataset.text)) element.textContent = ui[element.dataset.text];
   }

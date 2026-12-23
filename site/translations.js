@@ -86,6 +86,42 @@ export const catalogs = {
     "ညစ်ပတ်သော စက္ကူ၊ သစ်သားစများ|သစ်သီးနှင့် ဟင်းသီးဟင်းရွက်အခွံ၊ စားကြွင်းစားကျန်|ပလတ်စတစ်အမှတ်ပါ သန့်ရှင်းသော ထမင်းဘူးနှင့် မုန့်အိတ်|ပလတ်စတစ် ရေပုံးနှင့် ဇလုံ|ဆေးကြောပြီးသော်လည်း မသန့်သော ပလတ်စတစ် အစားအစာဘူး|အချိုရည်၊ ယိုနှင့် ဟင်းခတ်ပစ္စည်း ထည့်ခဲ့သော ဖန်ဘူးများ|အစားအစာနှင့် အချိုရည်သုံး အညိုရောင်ဖန်ဘူး|အစားအစာနှင့် အချိုရည်သုံး အရောင်မဲ့ဖန်ဘူး|အစားအစာနှင့် အချိုရည်သုံး အခြားအရောင်ဖန်ဘူး|အချိုရည်ဘူးခွံ၊ စည်သွတ်ဘူးခွံ|PET အမှတ်ပါ လက်ဖက်ရည်နှင့် သစ်သီးဖျော်ရည်ပုလင်း|သတင်းစာ၊ မဂ္ဂဇင်းနှင့် ကတ်ထူ|ခြောက်သွေ့ပြီး မပျက်စီးသော အဝတ်အစား|အစားအစာထည့်သည့် ဖော့ဗန်းနှင့် ဖော့|သတ္တုအိုးနှင့် ကြွေပန်းကန်|မီးချောင်း၊ ဓာတ်ခဲနှင့် မီးခြစ်"),
 };
 
+const holidayKeys = ["holidayTitle", "holidayOpen", "holidayClosed", "holidayResume",
+  "holidayOfficial", "holidayHours"];
+const holidayTranslations = {
+  "en": "Tobu Clean Center: holiday drop-off schedule|Year-end drop-off|Closed|Regular weekday drop-off resumes|Official holiday closure notice (Japanese)|Facility and drop-off hours (Japanese)",
+  "zh-Hans": "东部清洁中心：年末年初自行送达安排|年末接收|休业|恢复平日接收|官方休业公告（日语）|设施及接收时间（日语）",
+  "zh-Hant": "東部清潔中心：年末年初自行送達安排|年末收受|休業|恢復平日收受|官方休業公告（日文）|設施及收受時間（日文）",
+  "ko": "도부 클린센터: 연말연시 직접 반입 안내|연말 반입 접수|휴무|평일 정상 접수 재개|공식 휴무 안내 (일본어)|시설 및 접수 시간 (일본어)",
+  "vi": "Trung tâm vệ sinh Tobu: lịch tiếp nhận rác trực tiếp dịp cuối năm và đầu năm|Tiếp nhận cuối năm|Đóng cửa|Tiếp nhận lại theo giờ ngày thường|Thông báo nghỉ chính thức (tiếng Nhật)|Thông tin cơ sở và giờ tiếp nhận (tiếng Nhật)",
+  "th": "ศูนย์จัดการขยะโทบุ: กำหนดการนำขยะมาส่งเองช่วงปีใหม่|รับขยะช่วงปลายปี|ปิดทำการ|กลับมารับตามเวลาวันทำการปกติ|ประกาศวันหยุดอย่างเป็นทางการ (ภาษาญี่ปุ่น)|ข้อมูลสถานที่และเวลารับขยะ (ภาษาญี่ปุ่น)",
+  "id": "Pusat Pengolahan Sampah Tobu: jadwal pengantaran langsung akhir tahun dan Tahun Baru|Penerimaan akhir tahun|Tutup|Penerimaan kembali sesuai jam kerja biasa|Pengumuman penutupan resmi (bahasa Jepang)|Informasi fasilitas dan jam penerimaan (bahasa Jepang)",
+  "es": "Centro de Residuos Tobu: entrega directa en fin de año y Año Nuevo|Recepción de residuos a fin de año|Cerrado|Se reanuda la recepción en horario habitual|Aviso oficial de cierre (en japonés)|Información del centro y horario de recepción (en japonés)",
+  "pt-BR": "Centro de Resíduos Tobu: entrega direta no fim de ano e Ano Novo|Recebimento de resíduos no fim do ano|Fechado|Retomada do recebimento no horário normal|Aviso oficial de fechamento (em japonês)|Informações do centro e horários de recebimento (em japonês)",
+  "fil": "Sentro ng Basura ng Tobu: iskedyul ng direktang pagdadala sa pagtatapos ng taon at Bagong Taon|Pagtanggap ng basura sa katapusan ng taon|Sarado|Muling tumatanggap sa karaniwang oras ng araw ng trabaho|Opisyal na abiso ng pagsasara (Japanese)|Impormasyon ng sentro at oras ng pagtanggap (Japanese)",
+  "my": "တိုဘု အမှိုက်စီမံရေးစင်တာ - နှစ်ကုန်နှစ်သစ်ကူးကာလ ကိုယ်တိုင်လာပို့ရန် အချိန်ဇယား|နှစ်ကုန် အမှိုက်လက်ခံခြင်း|ပိတ်ပါသည်|ပုံမှန် ရုံးဖွင့်ရက်အချိန်အတိုင်း ပြန်လည်လက်ခံပါသည်|ပိတ်ရက် တရားဝင်ကြေညာချက် (ဂျပန်ဘာသာ)|စင်တာနှင့် လက်ခံချိန် အချက်အလက် (ဂျပန်ဘာသာ)",
+};
+for (const [code, values] of Object.entries(holidayTranslations)) {
+  Object.assign(catalogs[code].ui, index(holidayKeys, values.split("|")));
+}
+
+const yearEndDropOff = {
+  "en": "Tomi City newsletter: year-end drop-off days (Japanese)",
+  "zh-Hans": "东御市市报：年末接收日期（日语）",
+  "zh-Hant": "東御市市報：年末收受日期（日文）",
+  "ko": "도미시 소식지: 연말 반입일 (일본어)",
+  "vi": "Bản tin Tomi: ngày tiếp nhận cuối năm (tiếng Nhật)",
+  "th": "ข่าวสารเมืองโทมิ: วันรับขยะปลายปี (ภาษาญี่ปุ่น)",
+  "id": "Buletin Kota Tomi: jadwal penerimaan akhir tahun (bahasa Jepang)",
+  "es": "Boletín de Tomi: días de entrega de fin de año (en japonés)",
+  "pt-BR": "Boletim de Tomi: dias de recebimento no fim do ano (em japonês)",
+  "fil": "Balita ng Tomi: mga araw ng pagtanggap sa katapusan ng taon (Japanese)",
+  "my": "တိုမိမြို့ သတင်းစာစောင် - နှစ်ကုန် လက်ခံရက်များ (ဂျပန်ဘာသာ)",
+};
+for (const [code, holidayYearEndSource] of Object.entries(yearEndDropOff)) {
+  Object.assign(catalogs[code].ui, { holidayYearEndSource });
+}
+
 export const romanizedDistricts = {
   tanaka: "Tanaka (田中地区)", shigeno: "Shigeno (滋野地区)",
   "tokida-tanaka": "Tokida / Tanaka (常田区・田中区)", netsu: "Netsu (祢津地区)", kanou: "Kanou (和地区)",
